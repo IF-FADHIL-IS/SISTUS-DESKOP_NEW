@@ -69,6 +69,7 @@ public class FormPeserta extends javax.swing.JFrame {
         btnUbah = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
         btnReset = new javax.swing.JButton();
+        btnCetak = new javax.swing.JButton();
         panelData = new javax.swing.JPanel();
         panelTopData = new javax.swing.JPanel();
         lblDataTitle = new javax.swing.JLabel();
@@ -297,6 +298,18 @@ public class FormPeserta extends javax.swing.JFrame {
         });
         panelButtons.add(btnReset);
 
+        btnCetak.setBackground(Color.gray);
+        btnCetak.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
+        btnCetak.setForeground(new java.awt.Color(255, 255, 255));
+        btnCetak.setText("Cetak");
+        btnCetak.setFocusPainted(false);
+        btnCetak.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCetakActionPerformed(evt);
+            }
+        });
+        panelButtons.add(btnCetak);
+
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 7;
@@ -388,6 +401,10 @@ public class FormPeserta extends javax.swing.JFrame {
     private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
         searchData();
     }//GEN-LAST:event_txtCariActionPerformed
+
+    private void btnCetakActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCetakActionPerformed
+     report.ReportService.tampilkanLaporanPeserta();
+    }//GEN-LAST:event_btnCetakActionPerformed
 
     // ===================== LOGIKA (tidak diubah dari FormPeserta) =====================
 
@@ -613,6 +630,7 @@ public class FormPeserta extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup bgJk;
     private javax.swing.JButton btnCari;
+    private javax.swing.JButton btnCetak;
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnReset;
     private javax.swing.JButton btnSimpan;
