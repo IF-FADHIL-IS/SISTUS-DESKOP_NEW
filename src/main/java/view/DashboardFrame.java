@@ -25,6 +25,7 @@ public class DashboardFrame extends JFrame {
     private JButton btnPendaftaran;
     private JButton btnPembayaran;
     private JButton btnLaporan;
+    private JButton btnProfil;
     private JButton btnLogout;
     private JButton btnTutup;
 
@@ -288,6 +289,10 @@ public class DashboardFrame extends JFrame {
 
         navPanel.add(btnLaporan);
 
+        btnProfil = buatTombolSidebar("Profil Saya");
+        navPanel.add(Box.createVerticalStrut(5));
+        navPanel.add(btnProfil);
+
         // =========================
         // PANEL BAWAH SIDEBAR
         // =========================
@@ -335,6 +340,8 @@ public class DashboardFrame extends JFrame {
                 e -> tampilPesan("Form Pembayaran")
         );
 
+        btnProfil.addActionListener(e -> new ProfilFrame().setVisible(true));
+
         btnLaporan.addActionListener(
                 e -> tampilPesan("Menu Laporan")
         );
@@ -348,8 +355,17 @@ public class DashboardFrame extends JFrame {
         // =========================
 
         sidebar.add(logoPanel, BorderLayout.NORTH);
-        sidebar.add(navPanel, BorderLayout.CENTER);
-        sidebar.add(bottomPanel, BorderLayout.SOUTH);
+
+JScrollPane scrollNav = new JScrollPane(navPanel);
+scrollNav.setBorder(null);
+scrollNav.setHorizontalScrollBarPolicy(
+        JScrollPane.HORIZONTAL_SCROLLBAR_NEVER
+);
+scrollNav.getVerticalScrollBar().setUnitIncrement(16);
+scrollNav.getViewport().setBackground(NAVY);
+
+sidebar.add(scrollNav, BorderLayout.CENTER);
+sidebar.add(bottomPanel, BorderLayout.SOUTH);
 
         return sidebar;
     }

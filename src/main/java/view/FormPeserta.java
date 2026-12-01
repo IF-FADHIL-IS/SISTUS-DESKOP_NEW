@@ -16,7 +16,7 @@ public class FormPeserta extends javax.swing.JFrame {
     private int selectedId = -1;
     private DefaultTableModel tableModel;
 
-    private final Color HIJAU_TUA = new Color(22, 101, 52);
+    private final Color HIJAU_TUA = new Color(15, 23, 42);
     private final Color PUTIH = Color.WHITE;
 
     public FormPeserta() {
@@ -88,7 +88,7 @@ public class FormPeserta extends javax.swing.JFrame {
         panelRoot.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 14, 14, 14));
         panelRoot.setLayout(new java.awt.BorderLayout(12, 12));
 
-        lblTitle.setBackground(new java.awt.Color(22, 101, 52));
+        lblTitle.setBackground(new java.awt.Color(15, 23, 42));
         lblTitle.setFont(new java.awt.Font("SansSerif", 1, 25)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
         lblTitle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -101,11 +101,11 @@ public class FormPeserta extends javax.swing.JFrame {
         panelCenter.setLayout(new java.awt.BorderLayout(10, 10));
 
         panelForm.setBackground(new java.awt.Color(255, 255, 255));
-        panelForm.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 220, 205)));
+        panelForm.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(203, 213, 225)));
         panelForm.setLayout(new java.awt.GridBagLayout());
 
         lblFormTitle.setFont(new java.awt.Font("SansSerif", 1, 16)); // NOI18N
-        lblFormTitle.setForeground(new java.awt.Color(22, 101, 52));
+        lblFormTitle.setForeground(new java.awt.Color(15, 23, 42));
         lblFormTitle.setText("FORM PESERTA");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
@@ -250,7 +250,7 @@ public class FormPeserta extends javax.swing.JFrame {
         panelButtons.setBackground(new java.awt.Color(255, 255, 255));
         panelButtons.setLayout(new java.awt.GridLayout(1, 4, 10, 0));
 
-        btnSimpan.setBackground(new java.awt.Color(34, 197, 94));
+        btnSimpan.setBackground(new java.awt.Color(37, 99, 235));
         btnSimpan.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
         btnSimpan.setText("Simpan");
@@ -262,7 +262,7 @@ public class FormPeserta extends javax.swing.JFrame {
         });
         panelButtons.add(btnSimpan);
 
-        btnUbah.setBackground(new java.awt.Color(59, 130, 246));
+        btnUbah.setBackground(new java.awt.Color(30, 64, 175));
         btnUbah.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnUbah.setForeground(new java.awt.Color(255, 255, 255));
         btnUbah.setText("Ubah");
@@ -323,14 +323,14 @@ public class FormPeserta extends javax.swing.JFrame {
         panelCenter.add(panelForm, java.awt.BorderLayout.NORTH);
 
         panelData.setBackground(new java.awt.Color(255, 255, 255));
-        panelData.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200, 220, 205)));
+        panelData.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(203, 213, 225)));
         panelData.setLayout(new java.awt.BorderLayout(8, 8));
 
         panelTopData.setBackground(new java.awt.Color(255, 255, 255));
         panelTopData.setLayout(new java.awt.BorderLayout(8, 8));
 
         lblDataTitle.setFont(new java.awt.Font("SansSerif", 1, 16)); // NOI18N
-        lblDataTitle.setForeground(new java.awt.Color(22, 101, 52));
+        lblDataTitle.setForeground(new java.awt.Color(15, 23, 42));
         lblDataTitle.setText("DATA PESERTA");
         panelTopData.add(lblDataTitle, java.awt.BorderLayout.NORTH);
 
@@ -348,7 +348,7 @@ public class FormPeserta extends javax.swing.JFrame {
         });
         panelSearch.add(txtCari, java.awt.BorderLayout.CENTER);
 
-        btnCari.setBackground(new java.awt.Color(22, 101, 52));
+        btnCari.setBackground(new java.awt.Color(15, 23, 42));
         btnCari.setFont(new java.awt.Font("SansSerif", 1, 12)); // NOI18N
         btnCari.setForeground(new java.awt.Color(255, 255, 255));
         btnCari.setText("Cari");
@@ -409,22 +409,32 @@ public class FormPeserta extends javax.swing.JFrame {
     // ===================== LOGIKA (tidak diubah dari FormPeserta) =====================
 
     private void configureTable() {
-        tableModel = new DefaultTableModel(
-                new Object[][] {},
-                new String[] {"ID", "NIM", "Nama", "JK", "Prodi", "No. HP", "Email"}) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
+    tableModel = new DefaultTableModel(
+            new Object[][] {},
+            new String[] {
+                "No", "NIM", "Nama", "JK",
+                "Prodi", "No. HP", "Email", "ID_DB"
+            }) {
+        @Override
+        public boolean isCellEditable(int row, int column) {
+            return false;
+        }
+    };
 
-        tblPeserta.setModel(tableModel);
-        tblPeserta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        tblPeserta.setRowHeight(28);
-        tblPeserta.getTableHeader().setBackground(HIJAU_TUA);
-        tblPeserta.getTableHeader().setForeground(PUTIH);
-        tblPeserta.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 12));
-    }
+    tblPeserta.setModel(tableModel);
+    tblPeserta.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+    tblPeserta.setRowHeight(28);
+    tblPeserta.getTableHeader().setBackground(HIJAU_TUA);
+    tblPeserta.getTableHeader().setForeground(PUTIH);
+    tblPeserta.getTableHeader().setFont(
+            new Font("SansSerif", Font.BOLD, 12)
+    );
+
+    // Sembunyikan ID database
+    tblPeserta.removeColumn(
+            tblPeserta.getColumnModel().getColumn(7)
+    );
+}
 
     private void loadTable() {
         try {
@@ -435,41 +445,47 @@ public class FormPeserta extends javax.swing.JFrame {
     }
 
     private void fillTable(List<Peserta> list) {
-        tableModel.setRowCount(0);
+    tableModel.setRowCount(0);
 
-        for (Peserta p : list) {
-            tableModel.addRow(new Object[]{
-                p.getId(),
-                p.getNim(),
-                p.getNama(),
-                p.getJenisKelamin(),
-                p.getProdi(),
-                p.getNoHp(),
-                p.getEmail()
-            });
-        }
+    int nomor = 1;
+
+    for (Peserta p : list) {
+        tableModel.addRow(new Object[]{
+            nomor++,
+            p.getNim(),
+            p.getNama(),
+            p.getJenisKelamin(),
+            p.getProdi(),
+            p.getNoHp(),
+            p.getEmail(),
+            p.getId()
+        });
     }
+}
 
     private void loadSelectedRow() {
-        int row = tblPeserta.getSelectedRow();
-        if (row < 0) return;
+    int row = tblPeserta.getSelectedRow();
+    if (row < 0) return;
 
-        selectedId = Integer.parseInt(tableModel.getValueAt(row, 0).toString());
-        txtNim.setText(value(row, 1));
-        txtNama.setText(value(row, 2));
+    selectedId = Integer.parseInt(
+            tableModel.getValueAt(row, 7).toString()
+    );
 
-        String jk = value(row, 3);
-        rbLaki.setSelected("L".equals(jk));
-        rbPerempuan.setSelected("P".equals(jk));
+    txtNim.setText(value(row, 1));
+    txtNama.setText(value(row, 2));
 
-        txtProdi.setText(value(row, 4));
-        txtNoHp.setText(value(row, 5));
-        txtEmail.setText(value(row, 6));
+    String jk = value(row, 3);
+    rbLaki.setSelected("L".equals(jk));
+    rbPerempuan.setSelected("P".equals(jk));
 
-        btnUbah.setEnabled(true);
-        btnHapus.setEnabled(true);
-    }
+    txtProdi.setText(value(row, 4));
+    txtNoHp.setText(value(row, 5));
+    txtEmail.setText(value(row, 6));
 
+    btnUbah.setEnabled(true);
+    btnHapus.setEnabled(true);
+}
+    
     private String value(int row, int col) {
         Object value = tableModel.getValueAt(row, col);
         return value == null ? "" : value.toString();

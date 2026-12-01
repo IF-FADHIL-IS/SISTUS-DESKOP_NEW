@@ -1,0 +1,11 @@
+Akun Admin
+- Username: admin
+- Password: 12345678
+- Role: ADMIN
+  
+  Akun Operator
+- Username: operator
+- Password: Operator@123
+- Role: OPERATOR
+
+open apk : "C:\Program Files\apache-maven-3.9.16\bin\mvn.cmd" exec:java -Dexec.mainClass=app.Main
