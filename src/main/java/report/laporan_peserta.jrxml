@@ -70,10 +70,7 @@ ORDER BY nama ASC]]>
 				</textElement>
 				<text><![CDATA[SIKURSUS Desktop - Pemrograman Berorientasi Objek]]></text>
 			</staticText>
-			<image>
-				<reportElement x="0" y="0" width="80" height="80" uuid="0d695547-6e58-46cd-b3d9-d11251bfa7f0"/>
-				<imageExpression><![CDATA["https://media.licdn.com/dms/image/v2/D4D0BAQFOGsbNemtwag/company-logo_200_200/company-logo_200_200/0/1703055683185/collegegyan_com_logo?e=2147483647&v=beta&t=WLQZROSMlX_jcF-PqP7fXVfP7gBuWqG_YUCjeI1IHfQ"]]></imageExpression>
-			</image>
+			
 			<rectangle>
 				<reportElement x="100" y="0" width="5" height="60" forecolor="#142D55" backcolor="#142D55" uuid="d427a2aa-a202-4656-ba6b-49fd1a1afa2a"/>
 				<graphicElement>

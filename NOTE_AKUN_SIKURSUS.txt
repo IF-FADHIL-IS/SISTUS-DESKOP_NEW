@@ -1,0 +1,19 @@
+﻿NOTE AKUN SIKURSUS (RAHASIA - JANGAN DIBAGIKAN/COMMIT)
+Database: db_sikursus
+Dibuat: 2026-12-08 (untuk kebutuhan pengujian/tugas)
+
+AKUN LAMA (TIDAK DIUBAH, PASSWORD TIDAK DITAMPILKAN)
+- operator | role: OPERATOR | status: aktif | (Operator@123)
+
+AKUN BARU (DITAMBAHKAN, PASSWORD HASH DISIMPAN DI DB VIA PasswordUtil)
+ADMIN:
+- username: admin2    | password: adminaja    | role: ADMIN    | nama: Admin Dua
+- username: admin3    | password: Admin3#2026    | role: ADMIN    | nama: Admin Tiga
+
+OPERATOR:
+- username: operator2 | password: Operator2#2026 | role: OPERATOR | nama: Operator Dua
+- username: operator3 | password: Operator3#2026 | role: OPERATOR | nama: Operator Tiga
+- username: operator4 | password: Operator4#2026 | role: OPERATOR | nama: Operator Empat
+- username: operator5 | password: Operator5#2026 | role: OPERATOR | nama: Operator Lima
+- username: operator6 | password: Operator6#2026 | role: OPERATOR | nama: Operator Enam
+
